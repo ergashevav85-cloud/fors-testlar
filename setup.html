@@ -1,10 +1,1 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>setup</title></head><body><pre id="o">working...</pre><script>
-(async function(){
- var o=document.getElementById('o');
- try{
-  var r=await fetch('https://jsonblob.com/api/jsonBlob',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({results:[]})});
-  var h=[];r.headers.forEach(function(v,k){h.push(k+': '+v);});
-  o.textContent='STATUS '+r.status+'\n'+h.join('\n')+'\nLOC='+r.headers.get('Location')+'\nBODY='+(await r.text());
- }catch(e){o.textContent='ERR '+e;}
-})();
-</script></body></html>
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=./"><title>Fors tili testi</title></head><body><a href="./">Testni ochish</a></body></html>
