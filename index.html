@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fors tili — so‘zlar testi</title>
+<meta name="description" content="Fors tili so‘zlar testi: 20 savol, har biriga 15 soniya, ball va reyting.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;700&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#0b3d3a;--bg2:#12594f;--card:#fffaf0;--ink:#1d2b2a;--mut:#6b7b78;--gold:#e9b44c;--ok:#2e9d5b;--bad:#d64545;--line:#e6dcc6}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{font-family:'Nunito',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:radial-gradient(1200px 600px at 50% -10%,#1c7a68 0,transparent 60%),linear-gradient(160deg,var(--bg1),var(--bg2));min-height:100vh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+button{font:inherit;cursor:pointer;border:0}
+.wrap{max-width:520px;margin:0 auto;padding:14px 14px 28px}
+.screen{display:none}.screen.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.top{display:flex;justify-content:flex-end;margin-bottom:6px}
+.icon-btn{background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px}
+.card{background:var(--card);border-radius:22px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.hero{text-align:center;color:#fff;padding:10px 6px 18px}
+.hero .badge{display:inline-block;background:var(--gold);color:#3a2a00;font-weight:900;border-radius:999px;padding:6px 14px;font-size:13px;letter-spacing:.5px}
+.hero h1{font-size:30px;line-height:1.15;margin:14px 0 6px;font-weight:900}
+.hero p{margin:0;opacity:.85}
+.fa-big{font-family:'Noto Naskh Arabic',serif;font-size:44px;margin:6px 0 0;color:var(--gold)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 16px}
+.fact{background:#fff;border:1px solid var(--line);border-radius:14px;text-align:center;padding:10px 4px}
+.fact b{display:block;font-size:22px;font-weight:900;color:var(--bg2)}
+.fact span{font-size:12px;color:var(--mut);font-weight:700}
+label{display:block;font-weight:800;margin:0 0 6px}
+input[type=text]{width:100%;font:inherit;font-size:18px;padding:14px;border-radius:14px;border:2px solid var(--line);background:#fff;outline:none}
+input[type=text]:focus{border-color:var(--bg2)}
+.btn{display:block;width:100%;padding:16px;border-radius:16px;font-weight:900;font-size:18px;background:var(--bg2);color:#fff;margin-top:12px;box-shadow:0 5px 0 #0b3d3a;transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #0b3d3a}
+.btn.gold{background:var(--gold);color:#3a2a00;box-shadow:0 5px 0 #b98419}
+.btn.gold:active{box-shadow:0 2px 0 #b98419}
+.btn.ghost{background:#fff;color:var(--bg2);border:2px solid var(--bg2);box-shadow:none}
+.hint{font-size:13px;color:var(--mut);margin:10px 0 0;text-align:center}
+.warn{background:#fff3d6;border:1px solid #f0d28a;color:#6a4b00;border-radius:12px;padding:10px 12px;font-size:13px;margin-top:12px;display:none}
+</style>
+<section id="s-home" class="screen on">
+  <div class="top"><button class="icon-btn" id="mute1" type="button">🔊 Tovush</button></div>
+  <div class="hero">
+    <span class="badge">LUG‘AT</span>
+    <h1>Fors tili so‘zlar testi</h1>
+    <p>Ob-havo, ranglar, fasllar va oylar</p>
+    <div class="fa-big" lang="fa" dir="rtl">واژه ها</div>
+  </div>
+  <div class="card">
+    <div class="facts">
+      <div class="fact"><b>20</b><span>savol</span></div>
+      <div class="fact"><b>15 s</b><span>har biriga</span></div>
+      <div class="fact"><b>4</b><span>variant</span></div>
+    </div>
+    <label for="nm">Ismingiz</label>
+    <input id="nm" type="text" maxlength="24" placeholder="Masalan: Madina" autocomplete="off">
+    <button class="btn gold" id="startBtn" type="button">Testni boshlash</button>
+    <button class="btn ghost" id="lbBtn" type="button">🏆 Reytingni ko‘rish</button>
+    <p class="hint">Tez va to‘g‘ri javob ko‘proq ball beradi. Reytingda avval to‘g‘ri javoblar soni, keyin umumiy vaqt hisobga olinadi.</p>
+    <div class="warn" id="dbwarn"></div>
+  </div>
+</section>
+
+<style>
+.qhead{display:flex;align-items:center;gap:12px;color:#fff;margin-bottom:10px}
+.prog{flex:1}
+.prog .row{display:flex;justify-content:space-between;font-weight:800;font-size:14px;margin-bottom:6px}
+.bar{height:10px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold);border-radius:99px;transition:width .3s}
+.ring{position:relative;width:74px;height:74px;flex:none}
+.ring svg{width:74px;height:74px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:8}
+.ring .bg{stroke:rgba(255,255,255,.2)}
+.ring .fg{stroke:var(--gold);stroke-linecap:round;stroke-dasharray:201.06;stroke-dashoffset:0}
+.ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;color:#fff}
+.ring.low .fg{stroke:var(--bad)}.ring.low b{color:#ffb3b3;animation:pulse .5s infinite alternate}
+@keyframes pulse{to{transform:scale(1.18)}}
+.cat{display:inline-block;font-size:12px;font-weight:900;border-radius:99px;padding:4px 10px;background:#e3f2ec;color:var(--bg2);letter-spacing:.4px}
+.cat.gr{background:#fbe9c4;color:#7a5200}
+.qtext{font-size:21px;font-weight:800;line-height:1.3;margin:12px 0 4px}
+.qfa{font-family:'Noto Naskh Arabic',serif;font-size:40px;text-align:center;direction:rtl;margin:6px 0 0;color:var(--bg1);line-height:1.5}
+.qtr{text-align:center;font-style:italic;color:var(--mut);font-weight:700;margin:0 0 6px;font-size:19px}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px;font-weight:800;font-size:17px;color:var(--ink);box-shadow:0 4px 0 var(--line);transition:transform .08s}
+.opt:active{transform:translateY(2px)}
+.opt .k{flex:none;width:30px;height:30px;border-radius:9px;background:#eef3f1;color:var(--bg2);display:flex;align-items:center;justify-content:center;font-weight:900}
+.opt.ok{background:#dff5e8;border-color:var(--ok);box-shadow:0 4px 0 var(--ok)}
+.opt.ok .k{background:var(--ok);color:#fff}
+.opt.no{background:#fde5e5;border-color:var(--bad);box-shadow:0 4px 0 var(--bad);animation:shake .35s}
+.opt.no .k{background:var(--bad);color:#fff}
+.opt.dim{opacity:.55}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fb{margin-top:12px;border-radius:14px;padding:10px 12px;font-weight:800;display:none}
+.fb.ok{display:block;background:#dff5e8;color:#1b6b3d}.fb.no{display:block;background:#fde5e5;color:#8f2525}
+.fb small{display:block;font-weight:600;margin-top:2px}
+</style>
+<section id="s-quiz" class="screen">
+  <div class="qhead">
+    <div class="prog">
+      <div class="row"><span id="qnum">1 / 20</span><span id="qpts">0 ball</span></div>
+      <div class="bar"><i id="pbar"></i></div>
+    </div>
+    <div class="ring" id="ring"><svg viewBox="0 0 74 74"><circle class="bg" cx="37" cy="37" r="32"/><circle class="fg" id="fg" cx="37" cy="37" r="32"/></svg><b id="secs">15</b></div>
+  </div>
+  <div class="card">
+    <span class="cat" id="cat">LUG‘AT</span>
+    <div class="qtext" id="qtext"></div>
+    <div class="qfa" id="qfa" lang="fa" dir="rtl"></div>
+    <div class="qtr" id="qtr"></div>
+    <div class="opts" id="opts"></div>
+    <div class="fb" id="fb"></div>
+  </div>
+</section>
+
+<style>
+.res{text-align:center}
+.res .emoji{font-size:54px}
+.res h2{margin:6px 0 2px;font-size:26px;font-weight:900}
+.big{font-size:56px;font-weight:900;color:var(--bg2);line-height:1}
+.big small{font-size:18px;color:var(--mut)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 4px}
+.stat b{display:block;font-size:20px;font-weight:900}.stat span{font-size:12px;color:var(--mut);font-weight:700}
+.rank{background:#fff3d6;border:1px solid #f0d28a;border-radius:14px;padding:12px;font-weight:800;margin-bottom:6px}
+.rev{text-align:left;margin-top:16px}
+.rev h3{margin:0 0 8px;font-size:16px}
+.rv{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:14px}
+.rv b{color:var(--bad)}.rv span{color:var(--ok);font-weight:800}
+</style>
+<section id="s-res" class="screen">
+  <div class="top"><button class="icon-btn" id="mute2" type="button">🔊 Tovush</button></div>
+  <div class="card res">
+    <div class="emoji" id="remoji">🎉</div>
+    <h2 id="rtitle">Natija</h2>
+    <div id="rname" class="hint" style="margin:0 0 10px"></div>
+    <div class="big"><span id="rscore">0</span> <small>ball</small></div>
+    <div class="stats">
+      <div class="stat"><b id="rcor">0/20</b><span>to‘g‘ri</span></div>
+      <div class="stat"><b id="rtime">0:00</b><span>umumiy vaqt</span></div>
+      <div class="stat"><b id="rpct">0%</b><span>aniqlik</span></div>
+    </div>
+    <div class="rank" id="rrank">Reyting hisoblanmoqda…</div>
+    <div class="warn" id="rwarn"></div>
+    <button class="btn" id="toLb" type="button">🏆 Reytingni ko‘rish</button>
+    <button class="btn gold" id="again" type="button">↻ Qayta ishlash</button>
+    <div class="rev" id="review"></div>
+  </div>
+</section>
+
+<style>
+.lb h2{margin:0 0 4px;font-size:24px;font-weight:900}
+.lb .sub{color:var(--mut);font-size:13px;margin:0 0 12px;font-weight:700}
+.row-lb{display:grid;grid-template-columns:38px 1fr auto;gap:10px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.row-lb.me{border-color:var(--gold);background:#fff8e4}
+.row-lb .pos{font-size:22px;font-weight:900;text-align:center;color:var(--bg2)}
+.row-lb .nm{font-weight:900;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row-lb .meta{font-size:12px;color:var(--mut);font-weight:700}
+.row-lb .pt{text-align:right;font-weight:900;font-size:18px}
+.row-lb .pt small{display:block;font-size:11px;color:var(--mut);font-weight:700}
+.empty{text-align:center;color:var(--mut);padding:24px 0;font-weight:700}
+</style>
+<section id="s-lb" class="screen">
+  <div class="card lb">
+    <h2>🏆 Reyting</h2>
+    <p class="sub" id="lbsub">Avval to‘g‘ri javoblar, keyin umumiy vaqt bo‘yicha</p>
+    <div id="lbList"></div>
+    <div class="warn" id="lbwarn"></div>
+    <button class="btn" id="lbHome" type="button">← Bosh sahifa</button>
+  </div>
+</section>
+
+</div>
+<script src="config.js"></script>
+<script>
+"use strict";
+/* ============ SAVOLLAR (faqat darslik sahifalaridan) ============ */
+var Q = [
+ {t:"lug", q:"Quyidagi forscha so‘zning ma’nosi nima?", fa:"هوا", tr:null, o:["havo", "issiq", "sariq", "oy"], a:0, n:"havo (هوا) – havo"},
+ {t:"lug", q:"Quyidagi forscha so‘zning ma’nosi nima?", fa:"گرم", tr:"garm", o:["sog‘lom", "issiq", "yoz", "sariq"], a:1, n:"garm – issiq"},
+ {t:"lug", q:"«yorug‘, ravshan» so‘zining forscha shakli qaysi?", fa:null, tr:null, o:["sabz", "zard", "ro‘ushan", "tashne"], a:2, n:"ro‘ushan – yorug‘, ravshan"},
+ {t:"lug", q:"Quyidagi forscha so‘zning ma’nosi nima?", fa:"سبز", tr:"sabz", o:["sariq", "yorug‘, ravshan", "chiroyli", "ko‘k (yashil)"], a:3, n:"sabz – ko‘k (yashil)"},
+ {t:"lug", q:"«sariq» so‘zining forscha shakli qaysi?", fa:null, tr:null, o:["sabz", "garm", "zard", "solem"], a:2, n:"zard – sariq"},
+ {t:"lug", q:"Quyidagi forscha so‘zning ma’nosi nima?", fa:"تشنه", tr:"tashne", o:["chanqoq", "sog‘lom", "issiq", "qishloq"], a:0, n:"tashne – chanqoq"},
+ {t:"lug", q:"«sog‘lom» so‘zining forscha shakli qaysi?", fa:null, tr:null, o:["tashne", "solem", "zibo", "garm"], a:1, n:"solem – sog‘lom"},
+ {t:"lug", q:"Quyidagi forscha so‘zning ma’nosi nima?", fa:"زیبا", tr:"zibo", o:["manzara", "stadion", "chiroyli", "yoz"], a:2, n:"zibo – chiroyli"},
+ {t:"lug", q:"Quyidagi forscha so‘zning ma’nosi nima?", fa:"زیبایی", tr:"ziboyi", o:["sog‘lom", "fasl", "qishloq", "chiroylilik, go‘zallik"], a:3, n:"ziboyi – chiroylilik, go‘zallik"},
+ {t:"lug", q:"«manzara» so‘zining forscha shakli qaysi?", fa:null, tr:null, o:["manzare", "keshovarzi", "varzeshgoh", "fasl"], a:0, n:"manzare – manzara"},
+ {t:"lug", q:"Quyidagi forscha so‘zning ma’nosi nima?", fa:"کشاورزی", tr:"keshovarzi", o:["qishloq", "qishloq xo‘jaligi", "stadion", "dam olish kuni"], a:1, n:"keshovarzi – qishloq xo‘jaligi"},
+ {t:"lug", q:"«qishloq» so‘zining forscha shakli qaysi?", fa:null, tr:null, o:["moh", "fasl", "deh", "ut"], a:2, n:"deh – qishloq"},
+ {t:"lug", q:"Quyidagi forscha so‘zning ma’nosi nima?", fa:"روز تعطیل", tr:"ruz-e ta‘til", o:["stadion", "fasl", "iyul", "dam olish kuni"], a:3, n:"ruz-e ta‘til – dam olish kuni"},
+ {t:"lug", q:"«stadion» so‘zining forscha shakli qaysi?", fa:null, tr:null, o:["varzeshgoh", "keshovarzi", "manzare", "tobeston"], a:0, n:"varzeshgoh – stadion"},
+ {t:"lug", q:"Quyidagi forscha so‘zning ma’nosi nima?", fa:"تابستان", tr:"tobeston", o:["fasl", "yoz", "oy", "iyun"], a:1, n:"tobeston – yoz"},
+ {t:"lug", q:"Quyidagi forscha so‘zning ma’nosi nima?", fa:"فصل", tr:null, o:["oy", "yoz", "fasl", "qishloq"], a:2, n:"fasl (فصل) – fasl"},
+ {t:"lug", q:"Quyidagi forscha so‘zning ma’nosi nima?", fa:"ماه", tr:"moh", o:["fasl", "yoz", "iyun", "oy"], a:3, n:"moh – oy"},
+ {t:"lug", q:"Quyidagi forscha so‘zning ma’nosi nima?", fa:"ژوئن", tr:"juan", o:["iyun", "iyul", "avgust", "oy"], a:0, n:"juan – iyun"},
+ {t:"lug", q:"«iyul» so‘zining forscha shakli qaysi?", fa:null, tr:null, o:["juan", "juiye", "ut", "moh"], a:1, n:"juiye – iyul"},
+ {t:"lug", q:"Quyidagi forscha so‘zning ma’nosi nima?", fa:"اوت", tr:"ut", o:["iyun", "iyul", "avgust", "yoz"], a:2, n:"ut – avgust"}
+];
+var TOTAL = Q.length, LIMIT = 15000;
+
+/* ============ YORDAMCHI ============ */
+function $(id){return document.getElementById(id);}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function fmt(ms){var s=Math.round(ms/100)/10;var m=Math.floor(s/60);var r=(s-m*60).toFixed(1);if(r.length<4)r='0'+r;return m+':'+r;}
+function show(id){['s-home','s-quiz','s-res','s-lb'].forEach(function(x){$(x).classList.toggle('on',x===id);});window.scrollTo(0,0);}
+function lsGet(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+
+/* ============ TOVUSH (Web Audio, fayl kerak emas) ============ */
+var ac=null, muted=lsGet('forslug-muted',false);
+function initAudio(){
+  try{
+    if(!ac){var C=window.AudioContext||window.webkitAudioContext;if(C)ac=new C();}
+    if(ac&&ac.state==='suspended')ac.resume();
+  }catch(e){}
+}
+function tone(f,d,type,vol,delay,slide){
+  if(!ac||muted)return;
+  try{
+    var t=ac.currentTime+(delay||0),o=ac.createOscillator(),g=ac.createGain();
+    o.type=type||'sine';o.frequency.setValueAtTime(f,t);
+    if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);
+    g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||.2,t+.015);g.gain.exponentialRampToValueAtTime(0.0001,t+d);
+    o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d+.05);
+  }catch(e){}
+}
+var SFX={
+  click:function(){tone(660,.07,'triangle',.12);},
+  start:function(){[392,523.25,659.25,783.99].forEach(function(f,i){tone(f,.18,'triangle',.2,i*.09);});},
+  correct:function(){[523.25,659.25,783.99,1046.5].forEach(function(f,i){tone(f,.28,'sine',.24,i*.08);tone(f*2,.2,'sine',.05,i*.08);});},
+  wrong:function(){tone(240,.3,'sawtooth',.16,0,120);tone(170,.4,'square',.09,.12,80);},
+  tick:function(){tone(1100,.05,'square',.07);},
+  timeup:function(){[440,370,311,247].forEach(function(f,i){tone(f,.22,'triangle',.2,i*.14);});},
+  win:function(){[523.25,659.25,783.99,1046.5,783.99,1046.5,1318.5].forEach(function(f,i){tone(f,.3,'triangle',.22,i*.13);});},
+  ok:function(){[392,523.25,659.25].forEach(function(f,i){tone(f,.28,'triangle',.2,i*.12);});},
+  sad:function(){[392,349.23,311.13].forEach(function(f,i){tone(f,.35,'sine',.2,i*.18);});}
+};
+function buzz(p){try{if(navigator.vibrate&&!muted)navigator.vibrate(p);}catch(e){}}
+function syncMute(){var t=muted?'🔇 Tovush o‘chiq':'🔊 Tovush';$('mute1').textContent=t;$('mute2').textContent=t;}
+function toggleMute(){initAudio();muted=!muted;lsSet('forslug-muted',muted);syncMute();if(!muted)SFX.click();}
+
+/* ============ HOLAT ============ */
+var S={name:'',idx:0,locked:false,t0:0,raf:0,lastTick:99,correct:0,points:0,totalMs:0,log:[],order:[],timer:0};
+var CFG=window.FORS_CONFIG||{}, CONVEX=(CFG.shared&&CFG.convex)||'', QUIZ=CFG.quiz||'lugat2', pid=null, remote=null, remoteOk=false, lastRec=null;
+
+/* ============ TEST OQIMI ============ */
+function start(){
+  initAudio();
+  var nm=$('nm').value.trim();
+  if(!nm){$('nm').focus();$('nm').style.borderColor='#d64545';return;}
+  S.name=nm;lsSet('forslug-name',nm);
+  S.idx=0;S.correct=0;S.points=0;S.totalMs=0;S.log=[];
+  SFX.start();
+  show('s-quiz');
+  setTimeout(nextQ,350);
+}
+function nextQ(){
+  if(S.idx>=TOTAL){return finish();}
+  var q=Q[S.idx];
+  S.locked=false;S.lastTick=99;
+  $('qnum').textContent=(S.idx+1)+' / '+TOTAL;
+  $('qpts').textContent=S.points+' ball';
+  $('pbar').style.width=(S.idx/TOTAL*100)+'%';
+  var c=$('cat');c.textContent=q.t==='lug'?'LUG‘AT':'GRAMMATIKA';c.className='cat'+(q.t==='gr'?' gr':'');
+  $('qtext').textContent=q.q;
+  $('qfa').textContent=q.fa||'';$('qfa').style.display=q.fa?'block':'none';
+  $('qtr').textContent=q.tr||'';$('qtr').style.display=q.tr?'block':'none';
+  var fb=$('fb');fb.className='fb';fb.textContent='';
+  var box=$('opts');box.textContent='';
+  var order=shuffle(q.o.map(function(v,i){return i;}));
+  S.order=order;
+  order.forEach(function(oi,pos){
+    var b=document.createElement('button');b.type='button';b.className='opt';b.dataset.oi=oi;
+    var k=document.createElement('span');k.className='k';k.textContent='ABCD'[pos];
+    var s=document.createElement('span');s.textContent=q.o[oi];
+    b.appendChild(k);b.appendChild(s);
+    b.addEventListener('click',function(){answer(oi,b);});
+    box.appendChild(b);
+  });
+  S.t0=performance.now();
+  cancelAnimationFrame(S.raf);
+  S.raf=requestAnimationFrame(loop);
+}
+function loop(){
+  if(S.locked)return;
+  var el=performance.now()-S.t0,left=Math.max(0,LIMIT-el),sec=Math.ceil(left/1000);
+  $('secs').textContent=sec;
+  $('fg').style.strokeDashoffset=(201.06*(1-left/LIMIT)).toFixed(2);
+  var low=sec<=5;$('ring').classList.toggle('low',low);
+  if(low&&sec!==S.lastTick&&sec>0){S.lastTick=sec;SFX.tick();}
+  if(left<=0){return timeUp();}
+  S.raf=requestAnimationFrame(loop);
+}
+function reveal(chosenOi,chosenBtn){
+  var q=Q[S.idx];
+  Array.prototype.forEach.call($('opts').children,function(b){
+    var oi=+b.dataset.oi;
+    if(oi===q.a)b.classList.add('ok');
+    else if(b===chosenBtn)b.classList.add('no');
+    else b.classList.add('dim');
+  });
+}
+function showFb(ok,text,extra){
+  var fb=$('fb');fb.className='fb '+(ok?'ok':'no');fb.textContent='';
+  var h=document.createElement('div');h.textContent=text;fb.appendChild(h);
+  var sm=document.createElement('small');sm.textContent=extra;fb.appendChild(sm);
+}
+function answer(oi,btn){
+  if(S.locked)return;S.locked=true;cancelAnimationFrame(S.raf);
+  initAudio();
+  var q=Q[S.idx],el=Math.min(LIMIT,performance.now()-S.t0),ok=(oi===q.a);
+  var pts=ok?100+Math.round((LIMIT-el)/LIMIT*50):0;
+  S.totalMs+=el;S.points+=pts;if(ok)S.correct++;
+  S.log.push({i:S.idx,ok:ok,ms:el,pts:pts,pick:q.o[oi]});
+  reveal(oi,btn);
+  $('ring').classList.remove('low');
+  $('qpts').textContent=S.points+' ball';
+  if(ok){SFX.correct();buzz(30);showFb(true,'To‘g‘ri! +'+pts+' ball',q.n);}
+  else{SFX.wrong();buzz([80,40,80]);showFb(false,'Noto‘g‘ri',q.n);}
+  scheduleNext();
+}
+function timeUp(){
+  if(S.locked)return;S.locked=true;
+  var q=Q[S.idx];
+  S.totalMs+=LIMIT;S.log.push({i:S.idx,ok:false,ms:LIMIT,pts:0,pick:null});
+  $('secs').textContent='0';$('fg').style.strokeDashoffset=201.06;$('ring').classList.remove('low');
+  reveal(-1,null);SFX.timeup();buzz([120]);
+  showFb(false,'Vaqt tugadi ⏰',q.n);
+  scheduleNext();
+}
+function scheduleNext(){
+  clearTimeout(S.timer);
+  S.timer=setTimeout(function(){S.idx++;nextQ();},2000);
+}
+
+/* ============ YAKUN ============ */
+function finish(){
+  $('pbar').style.width='100%';
+  var pct=Math.round(S.correct/TOTAL*100);
+  $('rscore').textContent=S.points;$('rcor').textContent=S.correct+'/'+TOTAL;
+  $('rtime').textContent=fmt(S.totalMs);$('rpct').textContent=pct+'%';
+  $('rname').textContent=S.name;
+  var good=S.correct>=16,mid=S.correct>=10;
+  $('remoji').textContent=good?'🏆':mid?'👏':'💪';
+  $('rtitle').textContent=good?'Ajoyib natija!':mid?'Yaxshi natija!':'Yana bir urinib ko‘ring!';
+  (good?SFX.win:mid?SFX.ok:SFX.sad)();
+  var rv=$('review');rv.textContent='';
+  var wrong=S.log.filter(function(l){return !l.ok;});
+  if(wrong.length){
+    var h=document.createElement('h3');h.textContent='Xatolar ustida ishlash';rv.appendChild(h);
+    wrong.forEach(function(l){
+      var q=Q[l.i],d=document.createElement('div');d.className='rv';
+      var a=document.createElement('div');a.textContent=(l.i+1)+'. '+(q.fa?q.fa+' ':'')+(q.tr?'('+q.tr+') ':'')+(q.fa||q.tr?'':q.q);
+      var b=document.createElement('div');var bb=document.createElement('b');bb.textContent=l.pick?('Siz: '+l.pick):'Javob berilmadi';b.appendChild(bb);
+      var c=document.createElement('div');var cs=document.createElement('span');cs.textContent='✔ '+q.n;c.appendChild(cs);
+      d.appendChild(a);d.appendChild(b);d.appendChild(c);rv.appendChild(d);
+    });
+  }
+  $('rrank').textContent='Reyting hisoblanmoqda…';$('rwarn').style.display='none';
+  show('s-res');
+  saveResult({name:S.name,correct:S.correct,total:TOTAL,points:S.points,timeMs:Math.round(S.totalMs),ts:Date.now(),pid:pid});
+}
+
+/* ============ REYTING ============ */
+function localList(){return lsGet('forslug-local',[]);}
+function bestPerPlayer(list){
+  var m={};
+  list.forEach(function(r){
+    if(!r||typeof r.name!=='string')return;
+    var k=r.pid||r.name;
+    if(!m[k]||better(r,m[k]))m[k]=r;
+  });
+  return Object.keys(m).map(function(k){return m[k];}).sort(function(a,b){return better(a,b)?-1:1;});
+}
+function better(a,b){
+  var ap=a.points||0,bp=b.points||0;
+  if((a.correct||0)!==(b.correct||0))return (a.correct||0)>(b.correct||0);
+  if((a.timeMs||0)!==(b.timeMs||0))return (a.timeMs||0)<(b.timeMs||0);
+  if(ap!==bp)return ap>bp;
+  return (a.ts||0)<(b.ts||0);
+}
+function boardData(){return remoteOk&&remote?remote:localList();}
+async function cx(kind,path,args){
+  var r=await fetch(CONVEX+'/api/'+kind,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({path:path,args:args,format:'json'})});
+  var j=await r.json();
+  if(j.status!=='success')throw new Error(j.errorMessage||'xato');
+  return j.value;
+}
+async function pull(){
+  if(!CONVEX){remoteOk=false;return;}
+  try{remote=await cx('query','results:list',{quiz:QUIZ});remoteOk=true;}catch(e){remoteOk=false;}
+  if($('s-lb').classList.contains('on'))renderBoard();
+}
+async function saveResult(rec){
+  var list=localList();list.push(rec);lsSet('forslug-local',list.slice(-50));
+  var saved=false;
+  if(CONVEX){
+    try{await cx('mutation','results:submit',{pid:rec.pid,name:rec.name,correct:rec.correct,points:rec.points,timeMs:rec.timeMs,quiz:QUIZ});saved=true;}catch(e){saved=false;}
+  }
+  lastRec=rec;
+  if(saved){await pull();}
+  else{
+    var w=$('rwarn');
+    w.textContent=CONVEX?'Internet yoki server bilan aloqa yo‘q — natija faqat shu qurilmada saqlandi.':'Umumiy reyting hozircha yoqilmagan: natija faqat shu qurilmada saqlandi.';
+    w.style.display='block';
+  }
+  updateRank();
+}
+function updateRank(){
+  var arr=bestPerPlayer(boardData());
+  var idx=arr.findIndex(function(r){return r.pid===(lastRec&&lastRec.pid);});
+  var t=$('rrank');
+  if(idx>=0)t.textContent='Sizning o‘rningiz: '+(idx+1)+'-o‘rin ('+arr.length+' ishtirokchi ichida)';
+  else t.textContent='Natijangiz saqlandi.';
+}
+function medal(i){return i===0?'🥇':i===1?'🥈':i===2?'🥉':(i+1);}
+function renderBoard(){
+  var box=$('lbList');box.textContent='';
+  var arr=bestPerPlayer(boardData());
+  var w=$('lbwarn');
+  if(!remoteOk){w.textContent=CONVEX?'Umumiy reytingga ulanib bo‘lmadi — shu qurilmadagi natijalar ko‘rsatilmoqda.':'Umumiy reyting hozircha yoqilmagan — faqat shu qurilmadagi natijalar ko‘rsatilmoqda.';w.style.display='block';}
+  else w.style.display='none';
+  $('lbsub').textContent=arr.length?(arr.length+' ishtirokchi · to‘g‘ri javoblar → umumiy vaqt'):'Avval to‘g‘ri javoblar, keyin umumiy vaqt bo‘yicha';
+  if(!arr.length){var e=document.createElement('div');e.className='empty';e.textContent='Hozircha natijalar yo‘q. Birinchi bo‘ling!';box.appendChild(e);return;}
+  arr.slice(0,100).forEach(function(r,i){
+    var d=document.createElement('div');d.className='row-lb'+(r.pid===pid?' me':'');
+    var p=document.createElement('div');p.className='pos';p.textContent=medal(i);
+    var mid=document.createElement('div');
+    var n=document.createElement('div');n.className='nm';n.textContent=r.name;
+    var m=document.createElement('div');m.className='meta';m.textContent=(r.correct||0)+'/'+(r.total||TOTAL)+' to‘g‘ri · '+fmt(r.timeMs||0);
+    mid.appendChild(n);mid.appendChild(m);
+    var pt=document.createElement('div');pt.className='pt';pt.textContent=r.points||0;
+    var sm=document.createElement('small');sm.textContent='ball';pt.appendChild(sm);
+    d.appendChild(p);d.appendChild(mid);d.appendChild(pt);box.appendChild(d);
+  });
+}
+function openBoard(){renderBoard();show('s-lb');pull();}
+
+/* ============ ISHGA TUSHIRISH ============ */
+$('nm').value=lsGet('forslug-name','');
+$('startBtn').addEventListener('click',start);
+$('nm').addEventListener('keydown',function(e){if(e.key==='Enter')start();});
+$('nm').addEventListener('input',function(){this.style.borderColor='';});
+$('lbBtn').addEventListener('click',function(){initAudio();SFX.click();openBoard();});
+$('toLb').addEventListener('click',function(){SFX.click();openBoard();});
+$('lbHome').addEventListener('click',function(){SFX.click();show('s-home');});
+$('again').addEventListener('click',function(){initAudio();SFX.click();show('s-home');});
+$('mute1').addEventListener('click',toggleMute);
+$('mute2').addEventListener('click',toggleMute);
+syncMute();
+pid=lsGet('forslug-pid',null);
+if(!pid){pid='p'+Math.random().toString(36).slice(2,10)+Date.now().toString(36);lsSet('forslug-pid',pid);}
+pull();
+setInterval(function(){if(!document.hidden&&$('s-lb').classList.contains('on'))pull();},5000);
+</script>
+</body>
+</html>
